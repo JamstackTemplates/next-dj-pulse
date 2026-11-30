@@ -1,6 +1,7 @@
-import { business } from '../content/business.ts';
+import { business, introduction } from '../content/business.ts';
 import { packages } from '../content/packages.ts';
 import { absoluteUrl } from './paths.ts';
+import { site } from './site.ts';
 
 export function businessStructuredData() {
   const url = absoluteUrl('/');
@@ -18,15 +19,12 @@ export function businessStructuredData() {
     '@context': 'https://schema.org',
     '@type': 'EntertainmentBusiness',
     name: business.name,
-    description: business.introduction,
+    description: site.description || introduction,
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    areaServed: {
-      '@type': 'City',
-      name: 'Chicago',
-    },
-    openingHoursSpecification,
+    ...(business.serviceArea ? { areaServed: business.serviceArea } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Event DJ & Production Packages',

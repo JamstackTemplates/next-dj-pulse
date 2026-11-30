@@ -5,11 +5,12 @@ import { GearRackAndBuilder } from '../../components/rig-builder';
 import { gear } from '../../content/gear';
 import { packages } from '../../content/packages';
 import { absoluteUrl } from '../../lib/paths';
+import { site } from '../../lib/site';
 
 export const metadata: Metadata = {
   title: 'Gear',
   description:
-    'Add-on PA systems, wireless mics, uplighting, moving heads, haze and LED dance floors for Chicago events, plus a build-your-rig estimate.',
+    'Add-on PA systems, wireless mics, uplighting, moving heads, haze and LED dance floors, plus a build-your-rig estimate.',
   alternates: { canonical: absoluteUrl('/gear/') },
 };
 
@@ -67,7 +68,7 @@ export default function GearPage() {
                 </h2>
               </div>
               <span className="font-tech text-xs uppercase text-muted">
-                MIDNIGHT PULSE DJ · CHICAGO
+                {site.name}
               </span>
             </div>
 

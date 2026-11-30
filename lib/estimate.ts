@@ -1,5 +1,6 @@
 import type { GearItem } from '../content/gear.ts';
 import type { EventPackage } from '../content/packages.ts';
+import { site } from './site.ts';
 
 export function formatUsd(amount: number): string {
   return `$${amount.toLocaleString('en-US')}`;
@@ -40,7 +41,7 @@ export function calculateRigEstimate(
  * Always states "estimate only" and never implies a booking or hold.
  */
 export function formatRigSummary(estimate: RigEstimate): string {
-  const lines: string[] = ['Midnight Pulse DJ — Rig estimate (estimate only, subject to written quote)'];
+  const lines = [`${site.name} — Rig estimate (estimate only, subject to written quote)`];
   if (estimate.pkg) {
     lines.push(`Package: ${estimate.pkg.name} (${estimate.pkg.hours} hrs) — from ${formatUsd(estimate.pkg.priceFrom)}`);
   } else {

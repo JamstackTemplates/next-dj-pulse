@@ -10,7 +10,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Mixes',
   description:
-    'Preview live-recorded Chicago DJ mixes across house, disco, hip-hop, Latin, throwbacks and weddings, plus meet our three resident DJs.',
+    'Preview live-recorded DJ mixes across house, disco, hip-hop, Latin, throwbacks and weddings, plus meet our three resident DJs.',
   alternates: { canonical: absoluteUrl('/mixes/') },
 };
 

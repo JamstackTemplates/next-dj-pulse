@@ -9,6 +9,26 @@ export interface OpeningHours {
   /** Exclusive local HH:MM; overnight intervals are deliberately unsupported. */
   closes?: string;
 }
+
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const dayCodes = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const entry of schedule.split(';')) {
+    const match = /^([A-Z][a-z])(?:-([A-Z][a-z]))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry.trim());
+    if (!match) throw new Error(`Invalid booking hours: ${entry.trim()}`);
+    const [, start, end, opens, closes] = match;
+    const first = dayCodes.indexOf(start);
+    const last = dayCodes.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid booking days: ${entry.trim()}`);
+    for (let day = first; day <= last; day++) {
+      if (hours[day].opens) throw new Error(`Booking hours repeat ${hours[day].day}`);
+      hours[day] = { day: hours[day].day, opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 
@@ -43,7 +63,7 @@ export interface HoursStatus {
 /** Browser callers supply the clock; build/static views never compute current availability. */
 export function openingLabel(hours: readonly OpeningHours[], timeZone: string, now = new Date()): string {
   const fallback = 'See opening hours';
-  if (!timeZone) return fallback;
+  if (!timeZone || !hours.length) return fallback;
   validateHours(hours);
   let parts: Intl.DateTimeFormatPart[];
   try {
@@ -63,20 +83,21 @@ export function openingLabel(hours: readonly OpeningHours[], timeZone: string, n
   return 'Closed · see opening hours';
 }
 
-/** Booking-line status formatted for Midnight Pulse DJ ("Lines open now · until 7pm" / "Lines closed · back Monday 11am"). */
+export const bookingLineFallback: HoursStatus = { open: false, known: false, label: 'See booking-line hours' };
+
+/** Browser callers supply the clock for the booking-line status. */
 export function bookingLineStatus(hours: readonly OpeningHours[], timeZone: string, now = new Date()): HoursStatus {
-  const fallback: HoursStatus = { open: false, known: false, label: 'Booking line · Mon–Fri 11am–7pm, Sat 12pm–4pm CT' };
-  if (!timeZone) return fallback;
+  if (!timeZone || !hours.length) return bookingLineFallback;
   validateHours(hours);
   let parts: Intl.DateTimeFormatPart[];
   try {
     parts = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'long', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(now);
   } catch {
-    return fallback;
+    return bookingLineFallback;
   }
   const part = (type: string) => parts.find(entry => entry.type === type)?.value ?? '';
   const index = DAYS.indexOf(part('weekday') as Day);
-  if (index < 0) return fallback;
+  if (index < 0) return bookingLineFallback;
   const current = Number(part('hour')) * 60 + Number(part('minute'));
   const today = hours.find(entry => entry.day === DAYS[index])!;
   if (today.opens && today.closes && current >= minutes(today.opens) && current < minutes(today.closes)) {

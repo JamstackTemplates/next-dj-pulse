@@ -10,7 +10,7 @@ import { absoluteUrl } from '../../lib/paths';
 export const metadata: Metadata = {
   title: 'Packages',
   description:
-    'Chicago DJ packages from $900 for weddings, corporate events, house parties, school dances and club sets, with clear extra-hour rates.',
+    'DJ packages from $900 for weddings, corporate events, house parties, school dances and club sets, with clear extra-hour rates.',
   alternates: { canonical: absoluteUrl('/packages/') },
 };
 

@@ -12,7 +12,7 @@ export function HeroScene() {
         {/* Dark-mode hero artwork */}
         <img
           src={asset('/hero-dark.png')}
-          alt="Midnight Pulse DJ booth overlooking a packed Chicago warehouse dance floor with glowing magenta and cyan beams and twin CDJ decks"
+          alt="Twin CDJ decks and a mixer beneath glowing magenta and cyan beams"
           width={1400}
           height={920}
           className="hero-img-dark h-auto w-full object-cover"
@@ -21,7 +21,7 @@ export function HeroScene() {
         {/* Light-mode hero artwork */}
         <img
           src={asset('/hero-light.png')}
-          alt="Midnight Pulse DJ brushed-silver booth and twin CDJ decks in daylight soundcheck lighting with the Chicago skyline behind"
+          alt="Brushed-silver DJ booth and twin CDJ decks in daylight"
           width={1400}
           height={920}
           className="hero-img-light h-auto w-full object-cover"
@@ -34,7 +34,7 @@ export function HeroScene() {
           aria-hidden="true"
         >
           <span className="header-bpm-dot" />
-          <span>LIVE RIG // CHICAGO</span>
+          <span>LIVE RIG</span>
         </div>
 
         {/* Bottom-right solid-ring 124 BPM telemetry badge */}
@@ -65,7 +65,7 @@ export function HeroScene() {
           <div className="font-tech leading-tight">
             <p className="text-[0.65rem] font-bold uppercase tracking-widest text-cyan">DECK A · SYNC</p>
             <p className="mt-0.5 text-xs font-bold text-ink">124 BPM LIVE</p>
-            <p className="text-[0.65rem] text-muted">CDJ · CHI HOUSE</p>
+            <p className="text-[0.65rem] text-muted">CDJ · HOUSE</p>
           </div>
         </div>
       </div>

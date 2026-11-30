@@ -2,6 +2,7 @@ import { business } from '../content/business';
 import { WaveformRule } from './art/dividers';
 import { PulseIcon } from './art/icons';
 import { BookingLineBadge } from './booking-line-badge';
+import { BookingHoursSummary } from './booking-hours';
 import { SiteLink } from './site-link';
 
 export function SiteFooter() {
@@ -14,25 +15,25 @@ export function SiteFooter() {
 
         <div className="grid gap-10 pb-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-5">
-            <p className="gaffer-tape">Chicago Mobile DJ &amp; Production</p>
-            <p className="max-w-md text-sm text-muted">{business.serviceArea}</p>
-            <div className="pt-1">
-              <BookingLineBadge hours={business.bookingHours} />
-            </div>
+            <p className="gaffer-tape">Mobile DJ &amp; Production</p>
+            {business.serviceArea && <p className="max-w-md text-sm text-muted">{business.serviceArea}</p>}
+            {business.bookingHours.length > 0 && (
+              <div className="pt-1">
+                <BookingLineBadge hours={business.bookingHours} />
+              </div>
+            )}
           </div>
 
           <div className="space-y-3 md:col-span-4">
             <h2 className="font-tech text-xs font-bold uppercase tracking-widest text-muted">
-              Booking line
+              Contact
             </h2>
-            <p className="font-tech text-sm text-ink">
-              Mon–Fri 11:00–19:00 · Sat 12:00–16:00 · Sun closed (CT)
-            </p>
+            <BookingHoursSummary className="font-tech text-sm text-ink" />
             <ul className="space-y-2 pt-1 font-tech text-sm">
               <li>
                 <a className="inline-flex items-center gap-2 text-link" href={`mailto:${business.email}`}>
                   <PulseIcon name="mail" className="h-4 w-4 text-magenta" />
-                  <span>{business.email}</span>
+                  <span className="break-all">{business.email}</span>
                 </a>
               </li>
               {business.phone ? (
@@ -61,7 +62,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-4 font-tech text-xs text-muted">
-          <p>{business.name} · Chicagoland</p>
+          <p className="break-words">{business.name}</p>
           <span title="Made with love by jamstacks.net">
             with <span role="img" aria-label="love">❤️</span>{' '}
             <a className="no-underline hover:text-primary-ink hover:underline" href="https://jamstacks.net">
@@ -76,8 +77,8 @@ export function SiteFooter() {
         className="pointer-events-none relative z-10 overflow-hidden select-none pt-2"
         aria-hidden="true"
       >
-        <p className="font-groove pulse-text -mb-3 whitespace-nowrap text-center text-[clamp(2.2rem,8.8vw,8.4rem)] leading-[0.84] tracking-wider opacity-85 sm:-mb-6">
-          MIDNIGHT PULSE
+        <p className="font-groove pulse-text -mb-3 px-4 text-center text-[clamp(2.2rem,8.8vw,8.4rem)] leading-[0.84] tracking-wider break-words uppercase opacity-85 sm:-mb-6">
+          {business.name}
         </p>
       </div>
     </footer>

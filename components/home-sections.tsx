@@ -16,6 +16,7 @@ import { PulseIcon } from './art/icons';
 import { RecordSleeve } from './art/record-sleeve';
 import { BackstagePass } from './backstage-pass';
 import { BookingLineBadge } from './booking-line-badge';
+import { BookingHoursSummary } from './booking-hours';
 import { SiteLink } from './site-link';
 
 type Children = { children: ReactNode };
@@ -49,10 +50,12 @@ function HeroTape({ children }: Children) {
   );
 }
 
-function HeroHeading({ children }: Children) {
+function HeroHeading({ children }: { children: string }) {
+  const sentenceBreak = /[.!?]\s+(?=\S)/.exec(children);
+  const accentStart = sentenceBreak ? sentenceBreak.index + sentenceBreak[0].length : 0;
   return (
-    <h1 className="font-display text-4xl tracking-tight text-ink sm:text-6xl lg:text-[4.35rem]">
-      {children}
+    <h1 className="font-display text-4xl tracking-tight break-words text-ink sm:text-6xl lg:text-[4.35rem]">
+      {children.slice(0, accentStart)}<span className="pulse-text">{children.slice(accentStart)}</span>
     </h1>
   );
 }
@@ -434,19 +437,19 @@ export function ClosingCall({
 
         <div className="space-y-4 lg:col-span-5 lg:text-right">
           <div className="space-y-1.5 font-tech">
-            <p className="text-xl font-bold text-ink sm:text-2xl">
-              <a className="hover:text-cyan" href={telHref}>
-                {business.phone}
-              </a>
-            </p>
+            {business.phone && (
+              <p className="text-xl font-bold text-ink sm:text-2xl">
+                <a className="hover:text-cyan" href={telHref}>
+                  {business.phone}
+                </a>
+              </p>
+            )}
             <p className="text-base font-semibold text-ink sm:text-lg">
               <a className="break-all hover:text-cyan" href={`mailto:${business.email}`}>
                 {business.email}
               </a>
             </p>
-            <p className="text-xs uppercase tracking-wider text-ink/80">
-              Mon–Fri 11:00–19:00 · Sat 12:00–16:00 · Sun closed (CT)
-            </p>
+            <BookingHoursSummary className="text-xs uppercase tracking-wider text-ink/80" />
           </div>
           <div className="pt-2">
             <SiteLink href="/contact/" className="button px-7 py-3.5 text-base">

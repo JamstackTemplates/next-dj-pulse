@@ -1,0 +1,312 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Business name",
+        "maxLength": 100,
+        "ui": {
+          "autocomplete": "organization"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Business description",
+        "description": "A short description for search engines and social sharing.",
+        "maxLength": 300,
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "description": "The local time zone for booking-line hours.",
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "description": "The short paragraph below your headline.",
+        "maxLength": 300,
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public enquiry email",
+        "format": "email",
+        "maxLength": 150,
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Booking-line phone",
+        "format": "tel",
+        "maxLength": 32,
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "description": "Where you travel for events, including any travel fees customers should ask about.",
+        "maxLength": 160
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Booking-line hours",
+        "description": "Enter phone or email reply hours in local time. Leave a day blank when closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "format": "office-hours",
+            "maxLength": 11
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "format": "office-hours",
+            "maxLength": 11
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "format": "office-hours",
+            "maxLength": 11
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "format": "office-hours",
+            "maxLength": 11
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "format": "office-hours",
+            "maxLength": 11
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "format": "office-hours",
+            "maxLength": 11
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "format": "office-hours",
+            "maxLength": 11
+          }
+        }
+      }
+    },
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ]
+  },
+  "files": {
+    "app/contact/page.tsx": "29b695766796e9be1630d22038fef3f656147d01b807ca11e15ee2e7a61b2c39",
+    "app/packages/page.tsx": "856f9c5921300c37d4d958606f4c52eeffb45e371e095a37fdd1c39cadb0cdc8",
+    "app/page.tsx": "aa22b9bef37813f1348f6152f8b69249c657159f396ae50a1a2bc78580103769",
+    "content/business.ts": "e40d9e88cd29bd43f68b343062f3522460dc28935b47b6e18ed1a7a2c6e98a71",
+    "site.config.json": "d696ef2944b3176127d2d534384c1d1e34c0cc882213e7d15c706f9bf193ab9d"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Your floor. Full till the last track.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Three working Chicago DJs with full sound, lighting and effects rigs for weddings, corporate launches, milestone parties, school dances and afterhours club sets.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@midnightpulsedj.com\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(312) 555-0143\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Chicago and suburbs within 60 miles of the Loop (travel fee beyond 60 miles quoted in our reply).\"",
+      "format": "tsValue"
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Fr 11:00–19:00; Sa 12:00–16:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Three working Chicago DJs with full sound, lighting and effects rigs for weddings, corporate launches, milestone parties, school dances and afterhours club sets.\"",
+      "format": "tsValue",
+      "replace": "Mobile DJs with full sound, lighting and effects rigs for weddings, corporate launches, milestone parties, school dances and afterhours club sets."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "Chicago DJs · Sound · Lighting",
+      "format": "jsxText",
+      "replace": "Mobile DJs · Sound · Lighting"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "\"Transparent starting prices, included hours and clear extra-hour rates — no hidden setup surcharges inside 60 miles of the Loop.\"",
+      "format": "tsValue",
+      "replace": "See starting prices, included hours and extra-hour rates for each package."
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "\"What Chicagoland hosts say\"",
+      "format": "tsValue",
+      "replace": "What event hosts say"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/contact/page.tsx",
+      "find": "import { ChicagoServiceRing } from '../../components/art/chicago-ring';\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/contact/page.tsx",
+      "find": "                <ChicagoServiceRing />\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/packages/page.tsx",
+      "find": "label: '60-mile Loop radius', detail: 'Chicago and nearby suburbs included; beyond 60 miles quoted up front.'",
+      "replace": "label: 'Travel in your quote', detail: 'Share your venue when you enquire so we can itemise any travel costs in your quote.'"
+    },
+    {
+      "whenChanged": [
+        "serviceArea"
+      ],
+      "file": "app/packages/page.tsx",
+      "find": "question: 'Do you travel outside Chicago?',\n    answer:\n      'Events within 60 miles of the Chicago Loop are included in the listed package prices. For venues farther out in Illinois, Wisconsin or Indiana, we include a clear flat travel line in our written quote.',",
+      "replace": "question: 'How do you quote travel?',\n    answer:\n      'Send your venue name and location with your enquiry. We will confirm availability and include any travel costs in your written quote.',"
+    }
+  ]
+}

@@ -41,6 +41,8 @@ function BrandEmblem() {
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const wordBreak = business.name.search(/\s/);
+  const accentStart = wordBreak === -1 ? 0 : wordBreak + 1;
 
   return (
     <header className="booth-band sticky top-0 z-40 border-t-0 backdrop-blur-md">
@@ -48,24 +50,23 @@ export function SiteHeader() {
         {/* Redesigned solid brand lockup — crisp at small sizes */}
         <SiteLink
           href="/"
-          className="group flex shrink-0 items-center gap-2.5 no-underline hover:no-underline"
+          className="group flex min-w-0 items-center gap-2.5 no-underline hover:no-underline"
           aria-label={`${business.name} — Home`}
         >
           <BrandEmblem />
-          <span className="flex flex-col leading-none">
-            <span className="font-display flex items-center gap-1.5 whitespace-nowrap text-base tracking-tight uppercase sm:text-xl">
-              <span className="text-ink">Midnight</span>
-              <span className="pulse-text">Pulse</span>
+          <span className="flex min-w-0 flex-col leading-none">
+            <span className="font-display text-base tracking-tight break-words text-ink uppercase sm:text-xl">
+              {business.name.slice(0, accentStart)}<span className="pulse-text">{business.name.slice(accentStart)}</span>
             </span>
             <span className="mt-0.5 hidden items-center gap-1.5 font-tech text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-muted sm:inline-flex">
               <span className="header-bpm-dot h-1.5 w-1.5" aria-hidden="true" />
-              <span>DJ · CHICAGO</span>
+              <span>Sound · Lighting</span>
             </span>
           </span>
         </SiteLink>
 
         {/* Desktop channel buttons + primary action + deck power switch */}
-        <nav aria-label="Main" className="hidden items-center gap-2 md:flex">
+        <nav aria-label="Main" className="hidden shrink-0 items-center gap-2 md:flex">
           {NAV_ITEMS.map(item => (
             <SiteLink key={item.href} href={item.href} markCurrent="page" className="channel-btn">
               <span className="text-[0.68rem] opacity-65" aria-hidden="true">

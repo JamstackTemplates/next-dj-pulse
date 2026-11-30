@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
-import { bookingLineStatus, DAYS, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { bookingLineStatus, DAYS, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => (day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' }));
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
@@ -37,9 +36,24 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   assert.throws(() => validateHours(hours.map(x => (x.day === 'Tuesday' ? { ...x, closes: undefined } : x))), /Tuesday/);
 });
 
-const chicago = (iso: string) => bookingLineStatus(business.bookingHours, 'America/Chicago', new Date(iso));
+test('booking schedules support individual days, weekday ranges and a blank answer', () => {
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.deepEqual(parseOpeningHours('Mo-Tu 10:00–16:00; Fr 13:00–18:00'), [
+    { day: 'Monday', opens: '10:00', closes: '16:00' },
+    { day: 'Tuesday', opens: '10:00', closes: '16:00' },
+    { day: 'Wednesday' },
+    { day: 'Thursday' },
+    { day: 'Friday', opens: '13:00', closes: '18:00' },
+    { day: 'Saturday' },
+    { day: 'Sunday' },
+  ]);
+  assert.equal(bookingLineStatus([], 'UTC').known, false);
+});
 
-test('Midnight Pulse booking-line weekday boundaries in America/Chicago (10:59, 11:00, 18:59, 19:00)', () => {
+const bookingHours = parseOpeningHours('Mo-Fr 11:00–19:00; Sa 12:00–16:00');
+const chicago = (iso: string) => bookingLineStatus(bookingHours, 'America/Chicago', new Date(iso));
+
+test('booking-line weekday boundaries in America/Chicago (10:59, 11:00, 18:59, 19:00)', () => {
   // Wednesday 2026-01-14 is CST (UTC-6)
   assert.deepEqual(chicago('2026-01-14T16:59:00Z'), {
     open: false,
@@ -63,7 +77,7 @@ test('Midnight Pulse booking-line weekday boundaries in America/Chicago (10:59, 
   });
 });
 
-test('Midnight Pulse booking-line Saturday 12:00-16:00 and Sunday closed', () => {
+test('booking-line Saturday 12:00-16:00 and Sunday closed', () => {
   // Saturday 2026-01-17 CST (UTC-6): 12:00 = 18:00Z, 16:00 = 22:00Z
   assert.equal(chicago('2026-01-17T17:59:00Z').label, 'Lines closed · back today 12pm');
   assert.equal(chicago('2026-01-17T18:00:00Z').label, 'Lines open now · until 4pm');
@@ -74,7 +88,7 @@ test('Midnight Pulse booking-line Saturday 12:00-16:00 and Sunday closed', () =>
   assert.equal(chicago('2026-01-18T19:00:00Z').label, 'Lines closed · back Monday 11am');
 });
 
-test('Midnight Pulse booking-line respects March and November Chicago DST transitions', () => {
+test('booking-line respects March and November Chicago DST transitions', () => {
   // March 2026 DST starts Sunday 2026-03-08 (UTC-6 -> UTC-5)
   // Saturday 2026-03-07 (CST, UTC-6): 12:00 = 18:00Z
   assert.equal(chicago('2026-03-07T17:59:00Z').open, false);

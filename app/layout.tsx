@@ -7,28 +7,28 @@ import { ThemeProvider } from 'jamstacks';
 import { ThemeScript } from 'jamstacks/server';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
-import { business } from '../content/business';
+import { introduction } from '../content/business';
 import { asset } from '../lib/paths';
 import { site } from '../lib/site';
 import './tailwind.input.css';
 
-const ogImage = asset('/og.png');
-const description = site.description || business.introduction;
+const ogImage = asset('/hero-dark.png');
+const description = site.description || introduction;
 
 export const metadata: Metadata = {
-  title: { default: business.name, template: `%s — ${business.name}` },
+  title: { default: site.name, template: `%s — ${site.name}` },
   description,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
   openGraph: {
     type: 'website',
-    siteName: business.name,
-    title: business.name,
+    siteName: site.name,
+    title: site.name,
     description,
-    images: [{ url: ogImage, width: 1200, height: 630, alt: 'Midnight Pulse DJ — Chicago DJs, Sound and Light' }],
+    images: [{ url: ogImage, width: 1400, height: 920, alt: 'Twin DJ decks and a mixer under stage lights' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: business.name,
+    title: site.name,
     description,
     images: [ogImage],
   },

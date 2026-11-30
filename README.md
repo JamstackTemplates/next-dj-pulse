@@ -15,14 +15,14 @@ locally.
 | `/packages/` | Event-type filterable wall of laminated backstage passes, standard inclusions setlist and expandable `<details>` FAQ |
 | `/gear/` | Four open flight cases (sound, lighting, effects, staging), sticky build-your-rig estimate with plain-text "Copy summary" (`estimate only`), and venue technical rider sheet |
 | `/mixes/` | Genre-filterable crate of records with "Now playing" feature, BPM LED rings on hover/focus, and resident DJ crew laminates |
-| `/contact/` | Hosted Jamstacks support form (when `siteId` is configured) or email fallback, always-visible email and phone, booking-line hours with Chicago live status, Chicagoland 20/40/60-mile service ring |
+| `/contact/` | Hosted Jamstacks support form (when `siteId` is configured) or email fallback, public contact details, optional booking-line hours with live status and optional service area |
 | `/404.html` | "Needle skipped." scratched-record art with cue links |
 
 ## Make it yours (file ownership)
 
 | File | Owns |
 | --- | --- |
-| `content/business.ts` | Business name, tagline, email, phone, service area, travel radius, booking-line hours and enquiry guidance |
+| `content/business.ts` | Homepage headline and introduction, email, optional phone, service area, booking-line hours and enquiry guidance |
 | `content/packages.ts` | Event packages (`id`, `name`, `eventType`, `hours`, `priceFrom`, `extraHour`, `djs`, `includes`, `featured`, `available`) |
 | `content/gear.ts` | Add-on equipment (`id`, `name`, `category`, `spec`, `price`, `available`, `note`) |
 | `content/mixes.ts` | Mix archive (`id`, `title`, `genre`, `bpm`, `minutes`, `recorded`, `dj`, `highlights`, `listenUrl`); newest mix goes at the top |
@@ -46,8 +46,10 @@ locally.
 - **Add a new mix**: Insert a new entry at the top of `content/mixes.ts` referencing an existing DJ
   `id` from `content/djs.ts`. The first entry automatically becomes "Now playing" on `/mixes/` and
   appears in the Home teaser.
-- **Change business name or booking-line hours**: Update `content/business.ts` and
-  `site.config.json` (`name` and `timeZone`).
+- **Change business name or booking-line hours**: Set `name` and `timeZone` in
+  `site.config.json`. Set `bookingSchedule` in `content/business.ts` using local 24-hour
+  intervals, for example `Mo-Fr 11:00–19:00; Sa 12:00–16:00`. Clear the string to hide the
+  schedule and live status.
 
 ## Typography and licences
 
@@ -65,7 +67,7 @@ All fonts are self-hosted via npm (no external font CDN requests) under the SIL 
 ```json
 {
   "name": "Midnight Pulse DJ",
-  "description": "Chicago mobile DJs with sound, lighting and effects for weddings, corporate events and parties. Event packages from $900, add-on gear and free mixes to preview our sound.",
+  "description": "Mobile DJs with sound, lighting and effects for weddings, corporate events and parties. Event packages from $900, add-on gear and free mixes to preview our sound.",
   "domain": "next-dj-pulse.jamstacks.net",
   "timeZone": "America/Chicago",
   "jamstacks": { "siteId": "", "cdnUrl": "https://cdn.jamstacks.net" }
@@ -86,8 +88,8 @@ All fonts are self-hosted via npm (no external font CDN requests) under the SIL 
 
 The real `<jamstacks-support-form>` host and one `{cdn}/sites/{siteId}/embed.js` bootstrap appear
 only on `/contact/` when `siteId` is configured. Without a site ID, no embed host or script is
-rendered and the direct email fallback is shown. The public email (`hello@midnightpulsedj.com`) and
-phone are always visible. Navigation to and from `/contact/` uses full-document loads via
+rendered and the direct email fallback is shown. The public email is always visible. The phone
+link appears when a number is supplied. Navigation to and from `/contact/` uses full-document loads via
 `SiteLink`. Every date check or quote is framed as an enquiry; dates are held only once confirmed
 in writing.
 
@@ -101,3 +103,4 @@ npm start -- --base /preview --port 3000
 
 Gallery publishing metadata lives in `jamstacks/` (removable without affecting customer builds or
 tests) and is validated separately with `node --test jamstacks/config.test.mjs`.
+The portal setup form uses `jamstacks/setup.json` to personalize a newly generated website.

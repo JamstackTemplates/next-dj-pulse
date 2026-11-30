@@ -1,0 +1,22 @@
+{
+  "domain": "echo-ember.example",
+  "values": {
+    "name": "Écho & Ember DJs",
+    "description": "Vinyl-led event DJs for London receptions, launches and late-night parties. Explore our record collection, compact production rigs and flexible event sets.",
+    "timeZone": "Europe/London",
+    "headline": "Turn the room into a dance floor",
+    "introduction": "We bring a vinyl-first set, warm lighting and a compact PA to warehouse receptions, gallery openings, rooftop parties and late-night celebrations.",
+    "email": "sets@echo-ember.example",
+    "phone": "+44 7700 900123",
+    "serviceArea": "Greater London and Surrey. We quote travel to venues farther afield once we have your postcode.",
+    "hours": {
+      "monday": "09:30–15:30",
+      "tuesday": "09:30–15:30",
+      "wednesday": "10:00–16:30",
+      "thursday": "10:00–16:30",
+      "friday": "12:00–18:30",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

@@ -10,6 +10,7 @@ import {
   type ClientQuote,
   type NightStep,
 } from '../components/home-sections';
+import { headline, introduction } from '../content/business';
 import { absoluteUrl } from '../lib/paths';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
@@ -55,19 +56,19 @@ const CLIENT_QUOTES: readonly ClientQuote[] = [
     quote:
       'Kit kept my seventy-year-old uncle and our college friends on the floor together until midnight without a single cheesy transition.',
     author: 'Maya',
-    event: 'West Loop wedding · June',
+    event: 'Wedding · June',
   },
   {
     quote:
       'Marcus nailed every speaker walk-on cue during our product launch, then flipped the loft into a proper Chicago house set the minute the bar opened.',
     author: 'Devon',
-    event: 'Fulton Market launch · October',
+    event: 'Product launch · October',
   },
   {
     quote:
       'Nova brought a compact rig that sounded huge in our backyard tent and never once tripped the house breaker. Best 40th we could have asked for.',
     author: 'Elena',
-    event: 'Logan Square milestone party · August',
+    event: 'Milestone party · August',
   },
 ];
 
@@ -76,13 +77,8 @@ export default function HomePage() {
     <>
       <HomeHero>
         <HomeHero.Tape>Chicago DJs · Sound · Lighting</HomeHero.Tape>
-        <HomeHero.Heading>
-          Your floor. <span className="pulse-text">Full till the last track.</span>
-        </HomeHero.Heading>
-        <HomeHero.Lead>
-          Three working Chicago DJs with full sound, lighting and effects rigs for weddings,
-          corporate launches, milestone parties, school dances and afterhours club sets.
-        </HomeHero.Lead>
+        <HomeHero.Heading>{headline}</HomeHero.Heading>
+        <HomeHero.Lead>{introduction}</HomeHero.Lead>
         <HomeHero.Actions primary="Check your date" secondary="See packages" />
       </HomeHero>
 

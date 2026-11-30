@@ -3,11 +3,11 @@ import { ChicagoServiceRing } from '../../components/art/chicago-ring';
 import { VinylGrooveBackdrop } from '../../components/art/dividers';
 import { PulseIcon } from '../../components/art/icons';
 import { BookingLineBadge } from '../../components/booking-line-badge';
+import { bookingHoursTable } from '../../components/booking-hours';
 import { CopyEmail } from '../../components/copy-email';
 import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
 import { PageHead } from '../../components/page-head';
 import { business } from '../../content/business';
-import { format12Hour } from '../../lib/hours';
 import { absoluteUrl } from '../../lib/paths';
 import { site } from '../../lib/site';
 
@@ -52,12 +52,15 @@ export default function ContactPage() {
                   straight to{' '}
                   <a className="text-link font-tech" href={`mailto:${business.email}`}>
                     {business.email}
-                  </a>{' '}
-                  or call{' '}
-                  <a className="text-link font-tech" href={telHref}>
-                    {business.phone}
-                  </a>{' '}
-                  during booking-line hours.
+                  </a>
+                  {business.phone && (
+                    <>
+                      {' '}or call{' '}
+                      <a className="text-link font-tech" href={telHref}>
+                        {business.phone}
+                      </a>
+                    </>
+                  )}.
                 </p>
               </div>
             )}
@@ -68,10 +71,7 @@ export default function ContactPage() {
               <ol className="mt-4 space-y-3 text-sm text-muted">
                 <li className="flex gap-3">
                   <span className="font-tech font-bold text-magenta">01</span>
-                  <span>
-                    We check our roster and gear lock-up and reply within one working day during
-                    booking-line hours.
-                  </span>
+                  <span>We check our roster and gear availability and reply within one working day.</span>
                 </li>
                 <li className="flex gap-3">
                   <span className="font-tech font-bold text-primary-ink">02</span>
@@ -91,14 +91,12 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right: Always-visible contact details, what to include, hours & Chicagoland ring */}
-          <aside aria-label="Booking-line details" className="space-y-8 lg:col-span-5">
-            {/* Always-visible email & phone */}
+          <aside aria-label="Contact details" className="space-y-8 lg:col-span-5">
             <div className="booth-panel space-y-4 p-6">
               <BookingLineBadge hours={business.bookingHours} />
               <div className="space-y-2.5 pt-1">
                 <p className="font-tech text-xs font-bold uppercase tracking-widest text-muted">
-                  Email &amp; phone
+                  {business.phone ? 'Email & phone' : 'Email'}
                 </p>
                 <p className="font-tech text-base font-bold">
                   <a
@@ -122,27 +120,7 @@ export default function ContactPage() {
                 ) : null}
               </div>
 
-              {/* Booking-line hours */}
-              <div className="border-t border-line pt-4">
-                <h2 className="font-tech text-xs font-bold uppercase tracking-widest text-muted">
-                  Booking-line hours (Central Time)
-                </h2>
-                <p className="mt-1 text-xs text-muted">
-                  Phone and email reply hours — events run into the night as scheduled.
-                </p>
-                <dl className="mt-3 space-y-1 font-tech text-xs">
-                  {business.bookingHours.map(entry => (
-                    <div key={entry.day} className="flex justify-between gap-4">
-                      <dt className="text-muted">{entry.day}</dt>
-                      <dd className="text-ink">
-                        {entry.opens && entry.closes
-                          ? `${format12Hour(entry.opens)} – ${format12Hour(entry.closes)}`
-                          : 'Closed'}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+              {bookingHoursTable}
             </div>
 
             {/* Numbered setlist: What to include */}
@@ -159,17 +137,15 @@ export default function ContactPage() {
               </ol>
             </div>
 
-            {/* Chicagoland 20 / 40 / 60 mile service ring */}
-            <div className="space-y-3">
-              <p className="font-tech text-xs font-bold uppercase tracking-widest text-muted">
-                Service area · no public showroom
-              </p>
-              <ChicagoServiceRing />
-              <p className="text-xs text-muted">
-                {business.serviceArea} Equipment is kept in a private Chicago lock-up, not open to
-                walk-in visitors.
-              </p>
-            </div>
+            {business.serviceArea && (
+              <div className="space-y-3">
+                <p className="font-tech text-xs font-bold uppercase tracking-widest text-muted">
+                  Service area · no public showroom
+                </p>
+                <ChicagoServiceRing />
+                <p className="text-xs text-muted">{business.serviceArea}</p>
+              </div>
+            )}
           </aside>
         </div>
       </section>

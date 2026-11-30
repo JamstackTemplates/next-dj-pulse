@@ -1,17 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { bookingLineStatus, type HoursStatus, type OpeningHours } from '../lib/hours';
+import { bookingLineFallback, bookingLineStatus, type OpeningHours } from '../lib/hours';
 import { site } from '../lib/site';
 
-const STATIC_FALLBACK: HoursStatus = {
-  open: false,
-  known: false,
-  label: 'Booking line · Mon–Fri 11am–7pm, Sat 12pm–4pm CT',
-};
-
 /**
- * Displays live Chicago booking-line status in the browser, refreshed every minute.
+ * Displays live booking-line status in the business time zone, refreshed every minute.
  * Static/no-JS HTML renders neutral booking-line hours.
  */
 export function BookingLineBadge({
@@ -21,14 +15,17 @@ export function BookingLineBadge({
   hours: readonly OpeningHours[];
   className?: string;
 }) {
-  const [status, setStatus] = useState<HoursStatus>(STATIC_FALLBACK);
+  const [status, setStatus] = useState(bookingLineFallback);
 
   useEffect(() => {
-    const update = () => setStatus(bookingLineStatus(hours, site.timeZone || 'America/Chicago'));
+    if (!hours.length) return;
+    const update = () => setStatus(bookingLineStatus(hours, site.timeZone));
     update();
     const timer = setInterval(update, 60_000);
     return () => clearInterval(timer);
   }, [hours]);
+
+  if (!hours.length) return null;
 
   const dotColor = !status.known ? 'bg-primary' : status.open ? 'bg-cyan' : 'bg-amber';
 

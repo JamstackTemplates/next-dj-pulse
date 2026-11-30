@@ -17,15 +17,16 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds Midnight Pulse DJ's shared business details, service area, booking-line
-hours and enquiry guidance. Structured collections live in `content/packages.ts`, `content/gear.ts`,
+`site.config.json` owns the business name, description and time zone. The setup literals for the
+homepage headline and introduction, public email, optional phone, service area and booking schedule
+live in `content/business.ts`. Refresh the reviewed setup hashes after editing those literals or
+any source files listed in `jamstacks/setup.json`. Structured collections live in `content/packages.ts`, `content/gear.ts`,
 `content/mixes.ts` and `content/djs.ts` (validated by `tests/content.test.ts` and
 `tests/estimate.test.ts`). Page-specific copy lives directly in each route's `app/**/page.tsx`
 (`/`, `/packages/`, `/gear/`, `/mixes/`, `/contact/` and `app/not-found.tsx`) as JSX children of
 named React components. Backing components in `components/` and `components/art/` own the semantic
-markup, Tailwind styles, inline SVG art, accessibility and interactions. Rename in `content/business.ts`
-and `site.config.json`. Keep the provisioner's config shape: name, description, domain, optional
-timeZone, jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse
+markup, Tailwind styles, inline SVG art, accessibility and interactions. Keep the provisioner's
+config shape: name, description, domain, optional timeZone, jamstacks.siteId/cdnUrl and optional provisioningId. Reuse
 the design's illustrations and palette rather than adding unrelated assets.
 
 ## Styling: Tailwind CSS v4

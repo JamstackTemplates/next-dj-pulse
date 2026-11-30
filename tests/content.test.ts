@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { business, headline, introduction } from '../content/business.ts';
 import { djs } from '../content/djs.ts';
 import { gear } from '../content/gear.ts';
 import { mixes } from '../content/mixes.ts';
@@ -21,9 +21,11 @@ function assertUniqueUrlSafeIds(label: string, items: readonly { id: string }[])
 }
 
 test('business content has actionable required fields and valid booking-line hours', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'serviceArea'] as const) {
+  for (const key of ['name', 'email'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
+  assert.ok(headline.trim(), 'homepage headline required');
+  assert.ok(introduction.trim(), 'homepage introduction required');
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
   assert.ok(business.enquiries.title.trim(), 'business.enquiries.title: required');
   assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
@@ -31,7 +33,7 @@ test('business content has actionable required fields and valid booking-line hou
   for (const tip of business.enquiries.usefulToInclude) {
     assert.ok(tip.trim(), 'business.enquiries.usefulToInclude: empty tip');
   }
-  assert.doesNotThrow(() => validateHours(business.bookingHours));
+  if (business.bookingHours.length) validateHours(business.bookingHours);
 });
 
 test('packages have unique URL-safe IDs, valid prices, hours, DJ counts and exactly 3 featured', () => {
@@ -87,11 +89,17 @@ test('mixes have unique URL-safe IDs, valid BPM ranges, YYYY-MM dates and valid 
   }
 });
 
-test('structured data outputs EntertainmentBusiness with Chicago areaServed and OfferCatalog', () => {
+test('structured data outputs EntertainmentBusiness with configured contact details, hours and OfferCatalog', () => {
   const schema = businessStructuredData();
   assert.equal(schema['@type'], 'EntertainmentBusiness');
-  assert.equal(schema.areaServed.name, 'Chicago');
-  assert.equal(schema.openingHoursSpecification.length, 6);
+  assert.equal(schema.telephone, business.phone || undefined);
+  assert.equal(schema.areaServed, business.serviceArea || undefined);
+  const openDays = business.bookingHours.filter(({ opens }) => opens);
+  assert.deepEqual(schema.openingHoursSpecification?.map(({ dayOfWeek, opens, closes }) => ({
+    day: dayOfWeek.replace('https://schema.org/', ''),
+    opens,
+    closes,
+  })), openDays.length ? openDays : undefined);
   assert.equal(schema.hasOfferCatalog['@type'], 'OfferCatalog');
   assert.equal(schema.hasOfferCatalog.itemListElement.length, packages.length);
   const housePartyOffer = schema.hasOfferCatalog.itemListElement.find(o => o.name === 'Milestone & House Party');
